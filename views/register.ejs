@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogg | Register</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="brand">Blogg</h1>
+      <div class="post-nav-actions">
+        <a class="btn btn-secondary" href="/">Home</a>
+        <a class="btn btn-primary" href="/login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container compose-main auth-main">
+    <section class="compose-card auth-card">
+      <p class="eyebrow">Get Started</p>
+      <h2>Create your account</h2>
+      <p class="hero-copy">After signing up, you can publish posts.</p>
+
+      <% if (error) { %>
+        <div class="error-box"><%= error %></div>
+      <% } %>
+
+      <form class="compose-form" action="/register" method="POST">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+
+        <label for="password">Password (min 6 chars)</label>
+        <input id="password" name="password" type="password" minlength="6" required />
+
+        <div class="compose-actions">
+          <button class="btn btn-primary" type="submit">Create Account</button>
+          <a class="btn btn-secondary" href="/login">Already have an account?</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogg | Login</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="brand">Blogg</h1>
+      <div class="post-nav-actions">
+        <a class="btn btn-secondary" href="/">Home</a>
+        <a class="btn btn-primary" href="/register">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container compose-main auth-main">
+    <section class="compose-card auth-card">
+      <p class="eyebrow">Welcome Back</p>
+      <h2>Login to your account</h2>
+      <p class="hero-copy">Only logged-in users can create, edit, or delete their own posts.</p>
+
+      <% if (error) { %>
+        <div class="error-box"><%= error %></div>
+      <% } %>
+
+      <form class="compose-form" action="/login" method="POST">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+
+        <div class="compose-actions">
+          <button class="btn btn-primary" type="submit">Login</button>
+          <a class="btn btn-secondary" href="/register">Create Account</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
